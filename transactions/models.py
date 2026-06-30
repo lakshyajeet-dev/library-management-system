@@ -22,6 +22,9 @@ class Borrow(models.Model):
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.ACTIVE)
     fine_amount = models.DecimalField(max_digits=8, decimal_places=2, default=0)
 
+    class Meta:
+        ordering = ['-borrow_date']
+
     def save(self, *args, **kwargs):
         if not self.due_date:
             self.due_date = timezone.now() + timedelta(days=LOAN_PERIOD_DAYS)
